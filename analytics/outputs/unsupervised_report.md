@@ -1,4 +1,4 @@
-# Zepto Data & AI Platform — Exploratory PCA + K-Means Clustering Report
+# Zepto Data & ML Coursework Capstone — Exploratory PCA + K-Means Clustering Report
 
 - **Generated (UTC):** 2026-12-05T08:15:12.198491+00:00
 - **Dataset:** `data_pipeline\outputs\cleaned_books.csv` (`69` records, SHA-256: `d5bb51bc6d15e940...`)

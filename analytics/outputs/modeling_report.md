@@ -48,7 +48,7 @@ Best parameters: `{'model__max_depth': 5, 'model__max_features': 'sqrt', 'model_
 
 Best cross-validation F1: **0.7436**
 
-Best estimator OOB score: **0.8301**
+Best estimator OOB accuracy (out-of-bag training estimate; not held-out test accuracy): **0.8301**
 
 ## Regression side-task
 
@@ -71,7 +71,7 @@ Classification metrics (`accuracy`, `precision`, `recall`, `F1`, `AUC`) and regr
 
 ### Deployment recommendation
 
-Based on the held-out test results from this run, **Random Forest** is the classifier selected for deployment because it has the highest F1 score (0.7344) and an AUC of 0.8287. Its accuracy is 0.8101, precision is 0.7966, and recall is 0.6812. This choice emphasizes balanced positive-class performance while still considering ranking quality through AUC. The fare-regression metrics remain a separate model-type group and are not used to choose the classifier.
+In this coursework run, **Random Forest** had the highest observed held-out test F1 (0.7344) and AUC (0.8287); its test accuracy was 0.8101, precision 0.7966, and recall 0.6812. This is a retrospective comparison, not a model-selection or deployment claim: choosing a model based on held-out test results would leak test information. The fare-regression metrics remain a separate model-type group.
 
 ## Saved artifact verification
 

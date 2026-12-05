@@ -1,4 +1,4 @@
-# Zepto Data & AI Platform — MLflow Experiment Verification Report
+# Zepto Data & ML Coursework Capstone — MLflow Experiment Verification Report
 
 - **Generated (UTC):** `2026-12-05T08:15:15.377290+00:00`
 - **Tracking Store:** Local FileStore (`mlruns/`, gitignored)
@@ -6,7 +6,7 @@
 
 ## Experiment 1: `Zepto-Titanic-Classification` (`experiment_id: 593503893324287727`, `4` runs)
 
-| Run Name | Run ID | Status | Test F1 | Test ROC-AUC | CV Best F1 | OOB Score |
+| Run Name | Run ID | Status | Test F1 | Test ROC-AUC | CV Best F1 | OOB Accuracy (training estimate) |
 |---|---|---|---:|---:|---:|---:|
 | `Logistic_Regression` | `5dff168a3a9045a68da8443bef5a30bf` | `FINISHED` | 0.7244 | 0.8437 | — | — |
 | `Decision_Tree` | `420aa8e209494c0c87123972e8818838` | `FINISHED` | 0.6557 | 0.7971 | — | — |

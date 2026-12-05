@@ -1,4 +1,4 @@
-# Zepto Data & AI Platform — Capstone
+# Zepto Data & ML Coursework Capstone
 
 This repository implements the three connected modules required by the Masai Certificate Program in Artificial Intelligence and Machine Learning capstone:
 

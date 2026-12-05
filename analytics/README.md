@@ -25,8 +25,8 @@ This module covers three reproducible workflows:
 - Cross-validation: **5-fold CV** (`cv=5`), **F1 scoring** (`scoring="f1"`), `refit=True` (60 total fits).
 - **Verified Best Parameters:** `{'model__max_depth': 5, 'model__max_features': 'sqrt', 'model__n_estimators': 200}`
 - **Verified Best 5-Fold CV F1:** **`0.7436`**
-- **Verified Best Estimator OOB Score:** **`0.8301`**
-- **Held-out Test Metrics (from MLflow-tracked run):** Accuracy `0.8045`, Precision `0.8000`, Recall `0.6377`, F1 `0.7069`, ROC-AUC `0.8465`. *(Note: the untuned 300-tree `RandomForestClassifier` baseline achieved test F1 `0.7344`, ROC-AUC `0.8287`, while the depth-5 GridSearchCV model achieved higher CV F1 and higher test ROC-AUC `0.8465`.)*
+- **Verified Best Estimator OOB Accuracy:** **`0.8301`** (out-of-bag estimate from training bootstrap samples; not held-out test accuracy)
+- **Held-out Test Metrics (from MLflow-tracked run):** Accuracy `0.8045`, Precision `0.8000`, Recall `0.6377`, F1 `0.7069`, ROC-AUC `0.8465`. *(Note: the untuned 300-tree `RandomForestClassifier` baseline achieved test F1 `0.7344`, ROC-AUC `0.8287`, while the depth-5 GridSearchCV model achieved higher CV F1 and higher test ROC-AUC `0.8465`. The held-out comparison is descriptive; test results are not used to choose a deployable model.)*
 
 ---
 

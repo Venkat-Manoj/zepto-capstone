@@ -270,7 +270,7 @@ def main() -> None:
         "",
         f"Best cross-validation F1: **{grid.best_score_:.4f}**",
         "",
-        f"Best estimator OOB score: **{best_oob:.4f}**",
+        f"Best estimator OOB accuracy (out-of-bag training estimate; not held-out test accuracy): **{best_oob:.4f}**",
     ]
 
     # Regression side-task: use all other available cleaned features except the fare target itself.
@@ -401,12 +401,12 @@ def main() -> None:
         "",
     ]
 
-    deploy_row = metrics_df.sort_values(["f1", "auc"], ascending=False).iloc[0]
+    highest_observed_test_row = metrics_df.sort_values(["f1", "auc"], ascending=False).iloc[0]
     lines.append(
-        f"Based on the held-out test results from this run, **{deploy_row['model']}** is the classifier selected for deployment because it has the highest F1 score ({deploy_row['f1']:.4f}) and an AUC of {deploy_row['auc']:.4f}. "
-        f"Its accuracy is {deploy_row['accuracy']:.4f}, precision is {deploy_row['precision']:.4f}, and recall is {deploy_row['recall']:.4f}. "
-        "This choice emphasizes balanced positive-class performance while still considering ranking quality through AUC. "
-        "The fare-regression metrics remain a separate model-type group and are not used to choose the classifier."
+        f"In this coursework run, **{highest_observed_test_row['model']}** had the highest observed held-out test F1 ({highest_observed_test_row['f1']:.4f}) and AUC ({highest_observed_test_row['auc']:.4f}); "
+        f"its test accuracy was {highest_observed_test_row['accuracy']:.4f}, precision {highest_observed_test_row['precision']:.4f}, and recall {highest_observed_test_row['recall']:.4f}. "
+        "This is a retrospective comparison, not a model-selection or deployment claim: choosing a model based on held-out test results would leak test information. "
+        "The fare-regression metrics remain a separate model-type group."
     )
 
     # Save the complete preprocessing + estimator pipeline, not the bare model.

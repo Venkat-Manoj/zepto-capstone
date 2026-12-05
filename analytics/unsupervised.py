@@ -449,7 +449,7 @@ def run_unsupervised_pipeline(
         )
 
         report_md_lines = [
-            "# Zepto Data & AI Platform — Exploratory PCA + K-Means Clustering Report",
+            "# Zepto Data & ML Coursework Capstone — Exploratory PCA + K-Means Clustering Report",
             "",
             f"- **Generated (UTC):** {report['generated_at_utc']}",
             f"- **Dataset:** `{report['dataset']}` (`{validation_summary['row_count']}` records, SHA-256: `{dataset_sha256[:16]}...`)",
