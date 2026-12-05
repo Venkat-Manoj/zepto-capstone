@@ -48,6 +48,8 @@ The EDA stage reports `df.info()`, `df.describe()`, `df.shape`, missingness perc
 
 The modeling stage performs the stratified split before preprocessing, uses a train-fit-only `ColumnTransformer`/`Pipeline`, evaluates Logistic Regression, Decision Tree, and Random Forest on the same split, compares baseline/class-weight/SMOTE imbalance handling, tunes Random Forest with `GridSearchCV` while keeping `oob_score=True`, completes the fare regression task, writes the separate classification/regression metric groups, and saves the complete fitted classifier pipeline with `joblib.dump`.
 
+The analytics module also includes an exploratory PCA + K-Means analysis of the scraped Books to Scrape catalogue. On 69 demo records, the selected `k=6` result has silhouette `0.3852` and retains `92.80%` cumulative variance in three PCA components. Prices and star ratings in the source catalogue are randomly assigned, so this is a reproducible clustering demonstration, not validated commercial segmentation; see [`analytics/README.md`](analytics/README.md).
+
 ## Module 3 — Support assistant
 
 Build the local vector store and generate the required example transcript:
