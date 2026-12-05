@@ -1,4 +1,5 @@
 from pathlib import Path
+import subprocess
 
 ROOT = Path(__file__).parent
 required = [
@@ -38,5 +39,16 @@ else:
         raise SystemExit("Support Assistant README does not contain generated example responses.")
     print("Runtime evidence verification passed: SQL equivalence and Support Assistant examples are present.")
 
-print("Git workflow must still be verified on the real repository with:")
-print("git log --graph --all --decorate --oneline")
+merge_commit = "958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f"
+git_check = subprocess.run(
+    ["git", "merge-base", "--is-ancestor", merge_commit, "HEAD"],
+    cwd=ROOT,
+    check=False,
+    capture_output=True,
+)
+if git_check.returncode == 0:
+    print(f"Git workflow verification passed: PR #2 merge {merge_commit} is in HEAD history.")
+elif git_check.returncode == 1:
+    raise SystemExit(f"Expected PR #2 merge {merge_commit} is not an ancestor of HEAD.")
+else:
+    print("Git history verification skipped: Git metadata or executable is unavailable.")

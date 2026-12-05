@@ -1,0 +1,30 @@
+name: Zepto CI
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analytics-and-structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install project requirements
+        run: python -m pip install -r requirements.txt pytest
+      - name: Verify repository structure
+        run: python verify_project.py
+      - name: Run analytics tests
+        run: python -m pytest analytics/tests -v

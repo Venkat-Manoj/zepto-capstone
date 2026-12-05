@@ -139,15 +139,15 @@ query -> LangGraph `classify_intent` ---- policy -+
 
 The required mock path is the default (`MOCK_LLM` unset or `1`). In that state, classification is the exact keyword heuristic and final generation is deterministic; policy retrieval is still performed locally in ChromaDB. Only when `MOCK_LLM=0` are the optional real-LLM classification and answer-generation steps used. No API key or network service is required for the graded path.
 
-## Git workflow requirement
+## Git history and CI
 
-Before the final push, the repository history must visibly show a feature branch that was created, received at least two commits, and was merged back into `main`. Verify locally with:
+The required feature-branch workflow is complete: PR #2 was merged into `main` at `958bdbd0b3b07efcec88f64d45c17f4d8d6fb79f`. A GitHub Actions workflow runs the repository structure verifier and analytics tests on pushes to `main` and feature branches, pull requests targeting `main`, and manual dispatches. Verify history and current checks with:
 
 ```bash
 git log --graph --all --decorate --oneline
 ```
 
-Then push the single repository to GitHub and submit exactly that one public repository link.
+The current public repository is [Venkat-Manoj/zepto-capstone](https://github.com/Venkat-Manoj/zepto-capstone).
 
 ## Verification
 
