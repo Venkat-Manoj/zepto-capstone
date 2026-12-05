@@ -1,0 +1,307 @@
+{
+  "generated_at_utc": "2026-12-05T08:15:12.198491+00:00",
+  "experiment_scope": "Exploratory clustering on Books to Scrape demo catalogue (NOT real-market commercial segmentation).",
+  "dataset": "data_pipeline\\outputs\\cleaned_books.csv",
+  "dataset_sha256": "d5bb51bc6d15e940fe75f95a9cdc7a340d23c2d5817f926a9e370378be5233ed",
+  "seed": 42,
+  "validation": {
+    "row_count": 69,
+    "columns": [
+      "title",
+      "price_gbp",
+      "price_inr",
+      "rating",
+      "in_stock",
+      "category"
+    ],
+    "null_counts": {
+      "title": 0,
+      "price_gbp": 0,
+      "price_inr": 0,
+      "rating": 0,
+      "in_stock": 0,
+      "category": 0
+    },
+    "unique_titles": 69,
+    "unique_categories": 3,
+    "category_counts": {
+      "Mystery": 32,
+      "Historical Fiction": 26,
+      "Travel": 11
+    },
+    "in_stock_true_count": 69,
+    "excluded_features_rationale": {
+      "title": "Unique item identifier; high-cardinality free text excluded from distance geometry.",
+      "price_gbp": "Exact linear multiple of price_inr (1 GBP = 105.50 INR); excluded to avoid double-weighting price.",
+      "in_stock": "Zero-variance constant column (True for all records in this scrape)."
+    }
+  },
+  "selected_features": {
+    "numeric": [
+      "price_inr",
+      "rating"
+    ],
+    "categorical": [
+      "category"
+    ],
+    "encoded_features": [
+      "num__price_inr",
+      "num__rating",
+      "cat__category_Historical Fiction",
+      "cat__category_Mystery",
+      "cat__category_Travel"
+    ]
+  },
+  "pca": {
+    "n_input_features": 5,
+    "variance_threshold_target": 0.9,
+    "n_components_retained": 3,
+    "full_explained_variance_ratio": [
+      0.4263,
+      0.3455,
+      0.1563,
+      0.072,
+      0.0
+    ],
+    "full_cumulative_variance": [
+      0.4263,
+      0.7718,
+      0.928,
+      1.0,
+      1.0
+    ],
+    "retained_cumulative_variance": 0.928,
+    "component_loadings": {
+      "PC1": {
+        "num__price_inr": 0.7098,
+        "num__rating": 0.6955,
+        "cat__category_Historical Fiction": 0.0595,
+        "cat__category_Mystery": -0.0895,
+        "cat__category_Travel": 0.03
+      },
+      "PC2": {
+        "num__price_inr": -0.6926,
+        "num__rating": 0.7105,
+        "cat__category_Historical Fiction": 0.0631,
+        "cat__category_Mystery": 0.0375,
+        "cat__category_Travel": -0.1006
+      },
+      "PC3": {
+        "num__price_inr": 0.0679,
+        "num__rating": 0.0835,
+        "cat__category_Historical Fiction": -0.6836,
+        "cat__category_Mystery": 0.7209,
+        "cat__category_Travel": -0.0373
+      }
+    }
+  },
+  "kmeans_selection": {
+    "k_range": [
+      2,
+      8
+    ],
+    "n_init": 20,
+    "selected_k": 6,
+    "selected_silhouette_score": 0.3852,
+    "selected_inertia": 37.0885,
+    "selected_calinski_harabasz": 44.3407,
+    "selected_davies_bouldin": 0.836,
+    "candidates": [
+      {
+        "k": 2,
+        "silhouette_score": 0.2788,
+        "inertia": 113.8107,
+        "calinski_harabasz": 31.6696,
+        "davies_bouldin": 1.404
+      },
+      {
+        "k": 3,
+        "silhouette_score": 0.3481,
+        "inertia": 74.1446,
+        "calinski_harabasz": 41.5978,
+        "davies_bouldin": 1.0026
+      },
+      {
+        "k": 4,
+        "silhouette_score": 0.3611,
+        "inertia": 55.0641,
+        "calinski_harabasz": 44.2833,
+        "davies_bouldin": 0.8981
+      },
+      {
+        "k": 5,
+        "silhouette_score": 0.3757,
+        "inertia": 43.6294,
+        "calinski_harabasz": 45.4657,
+        "davies_bouldin": 0.8939
+      },
+      {
+        "k": 6,
+        "silhouette_score": 0.3852,
+        "inertia": 37.0885,
+        "calinski_harabasz": 44.3407,
+        "davies_bouldin": 0.836
+      },
+      {
+        "k": 7,
+        "silhouette_score": 0.3824,
+        "inertia": 32.3793,
+        "calinski_harabasz": 43.1556,
+        "davies_bouldin": 0.8237
+      },
+      {
+        "k": 8,
+        "silhouette_score": 0.3682,
+        "inertia": 28.4374,
+        "calinski_harabasz": 42.6467,
+        "davies_bouldin": 0.8518
+      }
+    ]
+  },
+  "cluster_profiles": [
+    {
+      "cluster": 0,
+      "size": 12,
+      "share_pct": 17.39,
+      "avg_price_gbp": 52.16,
+      "median_price_gbp": 53.33,
+      "avg_price_inr": 5502.7,
+      "median_price_inr": 5626.31,
+      "min_price_inr": 4583.98,
+      "max_price_inr": 6275.14,
+      "avg_rating": 4.08,
+      "median_rating": 4.0,
+      "dominant_category": "Mystery",
+      "dominant_category_pct": 75.0,
+      "category_composition": {
+        "Mystery": 9,
+        "Travel": 2,
+        "Historical Fiction": 1
+      },
+      "sample_titles": [
+        "Full Moon over Noah\u2019s Ark: An Odyssey to Mount Ararat and Beyond",
+        "A Year in Provence (Provence #1)",
+        "Sharp Objects"
+      ]
+    },
+    {
+      "cluster": 1,
+      "size": 11,
+      "share_pct": 15.94,
+      "avg_price_gbp": 22.16,
+      "median_price_gbp": 23.05,
+      "avg_price_inr": 2337.69,
+      "median_price_inr": 2431.78,
+      "min_price_inr": 1296.59,
+      "max_price_inr": 3722.04,
+      "avg_rating": 3.73,
+      "median_rating": 3.0,
+      "dominant_category": "Mystery",
+      "dominant_category_pct": 100.0,
+      "category_composition": {
+        "Mystery": 11
+      },
+      "sample_titles": [
+        "Poisonous (Max Revere Novels #3)",
+        "Most Wanted",
+        "Playing with Fire"
+      ]
+    },
+    {
+      "cluster": 2,
+      "size": 16,
+      "share_pct": 23.19,
+      "avg_price_gbp": 45.25,
+      "median_price_gbp": 45.51,
+      "avg_price_inr": 4773.55,
+      "median_price_inr": 4800.78,
+      "min_price_inr": 3897.17,
+      "max_price_inr": 5860.52,
+      "avg_rating": 1.94,
+      "median_rating": 2.0,
+      "dominant_category": "Historical Fiction",
+      "dominant_category_pct": 43.75,
+      "category_composition": {
+        "Historical Fiction": 7,
+        "Travel": 6,
+        "Mystery": 3
+      },
+      "sample_titles": [
+        "It's Only the Himalayas",
+        "See America: A Celebration of Our National Parks & Treasured Sites",
+        "Vagabonding: An Uncommon Guide to the Art of Long-Term World Travel"
+      ]
+    },
+    {
+      "cluster": 3,
+      "size": 12,
+      "share_pct": 17.39,
+      "avg_price_gbp": 29.02,
+      "median_price_gbp": 28.2,
+      "avg_price_inr": 3061.43,
+      "median_price_inr": 2975.1,
+      "min_price_inr": 1790.33,
+      "max_price_inr": 4359.26,
+      "avg_rating": 4.67,
+      "median_rating": 5.0,
+      "dominant_category": "Historical Fiction",
+      "dominant_category_pct": 91.67,
+      "category_composition": {
+        "Historical Fiction": 11,
+        "Travel": 1
+      },
+      "sample_titles": [
+        "1,000 Places to See Before You Die",
+        "Mrs. Houdini",
+        "The Marriage of Opposites"
+      ]
+    },
+    {
+      "cluster": 4,
+      "size": 7,
+      "share_pct": 10.14,
+      "avg_price_gbp": 24.47,
+      "median_price_gbp": 25.83,
+      "avg_price_inr": 2581.74,
+      "median_price_inr": 2725.06,
+      "min_price_inr": 1753.41,
+      "max_price_inr": 3646.08,
+      "avg_rating": 2.43,
+      "median_rating": 3.0,
+      "dominant_category": "Historical Fiction",
+      "dominant_category_pct": 100.0,
+      "category_composition": {
+        "Historical Fiction": 7
+      },
+      "sample_titles": [
+        "Forever and Forever: The Courtship of Henry Longfellow and Fanny Appleton",
+        "Love, Lies and Spies",
+        "Lilac Girls"
+      ]
+    },
+    {
+      "cluster": 5,
+      "size": 11,
+      "share_pct": 15.94,
+      "avg_price_gbp": 19.49,
+      "median_price_gbp": 19.21,
+      "avg_price_inr": 2056.2,
+      "median_price_inr": 2026.66,
+      "min_price_inr": 1127.79,
+      "max_price_inr": 3221.97,
+      "avg_rating": 1.27,
+      "median_rating": 1.0,
+      "dominant_category": "Mystery",
+      "dominant_category_pct": 81.82,
+      "category_composition": {
+        "Mystery": 9,
+        "Travel": 2
+      },
+      "sample_titles": [
+        "The Great Railway Bazaar",
+        "The Road to Little Dribbling: Adventures of an American in Britain (Notes From a Small Island #2)",
+        "In a Dark, Dark Wood"
+      ]
+    }
+  ]
+}

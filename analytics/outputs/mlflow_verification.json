@@ -1,0 +1,65 @@
+{
+  "generated_at_utc": "2026-12-05T08:15:15.377290+00:00",
+  "tracking_uri": "file:///C:/Users/venka/Downloads/zepto-capstone-final-code-updated-networkretry/mlruns",
+  "experiments": [
+    {
+      "experiment_name": "Zepto-Titanic-Classification",
+      "experiment_id": "593503893324287727",
+      "run_count": 4,
+      "runs": [
+        {
+          "run_id": "5dff168a3a9045a68da8443bef5a30bf",
+          "run_name": "Logistic_Regression",
+          "status": "FINISHED",
+          "test_f1": 0.7244,
+          "test_roc_auc": 0.8437,
+          "cv_best_f1": null,
+          "oob_score": null
+        },
+        {
+          "run_id": "420aa8e209494c0c87123972e8818838",
+          "run_name": "Decision_Tree",
+          "status": "FINISHED",
+          "test_f1": 0.6557,
+          "test_roc_auc": 0.7971,
+          "cv_best_f1": null,
+          "oob_score": null
+        },
+        {
+          "run_id": "40fe0a7fc1a146f0bf221d1367368302",
+          "run_name": "Random_Forest_Baseline",
+          "status": "FINISHED",
+          "test_f1": 0.7344,
+          "test_roc_auc": 0.8287,
+          "cv_best_f1": null,
+          "oob_score": null
+        },
+        {
+          "run_id": "4935fee51fc844139ef4bd62fda665e9",
+          "run_name": "Random_Forest_GridSearchCV_Best",
+          "status": "FINISHED",
+          "test_f1": 0.7069,
+          "test_roc_auc": 0.8465,
+          "cv_best_f1": 0.7436,
+          "oob_score": 0.8301
+        }
+      ]
+    },
+    {
+      "experiment_name": "Zepto-Unsupervised-Clustering",
+      "experiment_id": "578887901753972644",
+      "run_count": 1,
+      "runs": [
+        {
+          "run_id": "67308c917f0c45978cbf5c498ef846ed",
+          "run_name": "PCA_KMeans_k6",
+          "status": "FINISHED",
+          "selected_k": "6",
+          "selected_silhouette_score": 0.3852,
+          "pca_cumulative_variance": 0.928
+        }
+      ]
+    }
+  ],
+  "total_verified_runs": 5
+}
