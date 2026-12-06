@@ -1,6 +1,6 @@
 {
   "generated_at_utc": "2026-12-05T08:15:15.377290+00:00",
-  "tracking_uri": "file:///C:/Users/venka/Downloads/zepto-capstone-final-code-updated-networkretry/mlruns",
+  "tracking_uri": "local FileStore (machine-specific path omitted)",
   "experiments": [
     {
       "experiment_name": "Zepto-Titanic-Classification",

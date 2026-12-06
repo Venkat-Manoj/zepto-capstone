@@ -1,164 +1,65 @@
-# Zepto Data & AI Platform — Capstone
+# Retail Data & AI Capstone
 
-This repository implements the three connected modules required by the Masai Certificate Program in Artificial Intelligence and Machine Learning capstone:
+An academic Masai × IIT Patna AI/ML course capstone. This is an educational project, not an official Zepto company product. Its catalogue exercise uses Books to Scrape, whose prices and ratings are randomized demo values rather than real retail data.
 
-- `data_pipeline/` — scrape Books to Scrape, clean/convert data, load a normalized SQLite database, and demonstrate SQL + pandas.
-- `analytics/` — load Titanic once through Seaborn (with the committed CSV fallback), profile/clean it, build the required EDA story, train/evaluate classifiers, compare imbalance handling, tune Random Forest, and run the fare-regression side task.
-- `support_assistant/` — embed the eight supplied policy documents locally, retrieve with ChromaDB, route with LangGraph, return deterministic mock-mode responses, validate with Pydantic, and serve through FastAPI/Docker.
+## Project modules
 
-All required written interpretations live in Markdown in the repository. No paid service is required for the graded paths.
+- **Data pipeline:** collects Books to Scrape catalogue records, cleans them, stores them in SQLite, and produces SQL and pandas outputs. The fixed GBP-to-INR conversion is a project assumption, not a live exchange rate.
+- **Analytics:** explores and models the Titanic dataset, including train-only preprocessing and model evaluation; it also runs exploratory PCA and K-Means on the small Books to Scrape catalogue. The clusters are not validated customer segments.
+- **Policy assistant:** retrieves passages from eight local policy documents using sentence embeddings and ChromaDB. Its default response generation is deterministic mock text based on retrieved context; it is not a fully LLM-generated assistant. An optional real-LLM path exists behind configuration.
 
-## Requirements
+MLflow tracking uses a local FileStore. No live LLM provider is needed for the default assistant path.
 
-This repository uses one consolidated `requirements.txt` for the three modules.
+## Setup
+
+Python 3.11 or newer is recommended.
 
 ```bash
 python -m venv .venv
-# Windows PowerShell: .venv\\Scripts\\Activate.ps1
+# Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-## Module 1 — Data pipeline
-
-The required conversion rate is the fixed project baseline **1 GBP = 105.50 INR**. It is not a live FX rate and the implementation does not call a currency API.
-
-Run:
+Run the analytics tests and project structure check from the repository root:
 
 ```bash
-cd data_pipeline
-python pipeline.py
+python -m pytest analytics/tests -q
+python verify_project.py
 ```
 
-The script scrapes complete categories until it has at least 60 unique books across at least three categories, cleans the required fields, writes `zepto_catalog.db`, executes the required SQL queries, reads SQL results with `pd.read_sql`, reproduces the JOIN with `pd.merge`, and writes the executed query/output evidence to `outputs/sql_outputs.md`.
+The verified analytics suite has 6 tests. GitHub Actions also runs the analytics tests and structure/history checks. See [the CI workflow](.github/workflows/ci.yml).
 
-## Module 2 — Analytics
+## Run a module
 
-Run the two scripts in this order:
+The data-pipeline command requires network access to Books to Scrape and writes generated outputs under `data_pipeline/`:
 
 ```bash
-cd analytics
-python 01_eda.py
-python 02_modeling.py
+python data_pipeline/pipeline.py
 ```
 
-`01_eda.py` makes the module's single `sns.load_dataset("titanic")` call when possible and immediately writes the resulting DataFrame to `analytics/titanic.csv`. If the network/cache load fails and the committed fallback exists, it reads that same fallback instead. `02_modeling.py` reads only `titanic.csv` and never calls Seaborn again.
+Run the Titanic analysis in order:
 
-The EDA stage reports `df.info()`, `df.describe()`, `df.shape`, missingness percentages for affected columns, threshold-based cleaning decisions, IQR outlier counts, fare mean/median/mode skewness evidence, all three required survival breakdowns, the exact six-column correlation matrix, the two strongest absolute off-diagonal correlations, four interpreted multivariate charts, and the age/fare standardization sanity check.
+```bash
+python analytics/01_eda.py
+python analytics/02_modeling.py
+```
 
-The modeling stage performs the stratified split before preprocessing, uses a train-fit-only `ColumnTransformer`/`Pipeline`, evaluates Logistic Regression, Decision Tree, and Random Forest on the same split, compares baseline/class-weight/SMOTE imbalance handling, tunes Random Forest with `GridSearchCV` while keeping `oob_score=True`, completes the fare regression task, writes the separate classification/regression metric groups, and saves the complete fitted classifier pipeline with `joblib.dump`.
+The optional catalogue analysis and local MLflow verification are documented in [analytics/README.md](analytics/README.md).
 
-The analytics module also includes an exploratory PCA + K-Means analysis of the scraped Books to Scrape catalogue. On 69 demo records, the selected `k=6` result has silhouette `0.3852` and retains `92.80%` cumulative variance in three PCA components. Prices and star ratings in the source catalogue are randomly assigned, so this is a reproducible clustering demonstration, not validated commercial segmentation; see [`analytics/README.md`](analytics/README.md).
-
-## Module 3 — Support assistant
-
-Build the local vector store and generate the required example transcript:
+Build the policy index and start the local API:
 
 ```bash
 cd support_assistant
 python ingest.py
-python example_calls.py
+python -m uvicorn main:app --reload --port 7860
 ```
 
-`ingest.py` reads exactly the eight required policy files, creates one chunk per document, embeds them with `all-MiniLM-L6-v2`, and stores them in ChromaDB collection `zepto_policy` using cosine distance.
+The default assistant uses local retrieval and deterministic mock generation. Configure the optional real-LLM mode only if you intentionally want provider-backed generation.
 
-The graph in `main.py` contains `classify_intent`, `retrieve_and_answer`, and `direct_answer` with the required conditional edge. With `MOCK_LLM` unset/default, intent classification uses the specified keyword heuristic; policy queries still perform real local embedding + Chroma retrieval and return the required `Based on the retrieved context: ...` mock answer, while general questions return the required fixed canned response. The optional `MOCK_LLM=0` branch calls a real LLM and includes corrective retries for invalid structured output, but it is not required for grading.
+## Verified scope and limitations
 
-Run the API with the graded default state:
-
-```bash
-uvicorn main:app --reload --port 7860
-```
-
-The exact raw JSON from the two required example calls is generated into `support_assistant/example_responses.json` and inserted into `support_assistant/README.md` by `example_calls.py`; this prevents hand-written or fabricated transcripts.
-
-Build/run the required local Docker image from the repository root:
-
-```bash
-docker build -t zepto-support-assistant ./support_assistant
-docker run --rm -p 7860:7860 zepto-support-assistant
-```
-
-## Architecture
-
-```text
-DATA PIPELINE
-books.toscrape.com
-      |
-      v
-requests + BeautifulSoup
-      |
-      v
-clean/validate + GBP->INR (1 GBP = 105.50 INR)
-      |
-      v
-SQLite categories <---- FK ---- books
-      |
-      +--> SQL queries --> pd.read_sql / pd.merge
-
-ANALYTICS
-sns.load_dataset('titanic') [single raw load when available]
-      |
-      v
-analytics/titanic.csv [one committed fallback]
-      |
-      +--> EDA / cleaning / charts / correlations / standardization
-      |
-      v
-stratified train/test split
-      |
-      v
-ColumnTransformer (fit on train only)
-      |
-      +--> Logistic Regression
-      +--> Decision Tree
-      +--> Random Forest --> GridSearchCV + OOB
-      |
-      +--> SMOTE comparison on training data only
-      +--> Linear Regression for fare
-
-SUPPORT ASSISTANT
-8 policy documents
-      |
-      v
-chunking -> all-MiniLM-L6-v2 embeddings -> ChromaDB `zepto_policy`
-                                                ^
-                                                |
-query -> LangGraph `classify_intent` ---- policy -+
-                    |                               |
-                    +---- general -> `direct_answer` 
-                                                    v
-                                      `retrieve_and_answer`
-                                                    |
-                                      Pydantic AnswerResponse
-                                                    |
-                                               FastAPI /ask
-```
-
-### `MOCK_LLM` boundary
-
-The required mock path is the default (`MOCK_LLM` unset or `1`). In that state, classification is the exact keyword heuristic and final generation is deterministic; policy retrieval is still performed locally in ChromaDB. Only when `MOCK_LLM=0` are the optional real-LLM classification and answer-generation steps used. No API key or network service is required for the graded path.
-
-## Git workflow requirement
-
-Before the final push, the repository history must visibly show a feature branch that was created, received at least two commits, and was merged back into `main`. Verify locally with:
-
-```bash
-git log --graph --all --decorate --oneline
-```
-
-Then push the single repository to GitHub and submit exactly that one public repository link.
-
-## Verification
-
-Run the static check from the repository root:
-
-```bash
-python verify_project.py
-```
-
-The static check confirms the required source files, eight exact policy-document files, Dockerfile, requirements files, and committed Titanic fallback are present. The live-scrape, local embedding/Chroma, API, and Docker requirements are verified by running the module commands above in the submission environment.
-
-## Final Verification
-
-The required runtime checks were completed locally before submission. The Data Pipeline generated the required cleaned dataset, SQLite database, and SQL query/output evidence. The Support Assistant embedded all 8 policy documents and the required mock-mode examples returned HTTP 200 responses with the expected structured fields.
+- The repository is merged into [`main`](https://github.com/Venkat-Manoj/zepto-capstone/tree/main) through [PR #2](https://github.com/Venkat-Manoj/zepto-capstone/pull/2).
+- Analytics tests: **6 passed**. The feature-branch CI run [#47549344674](https://github.com/Venkat-Manoj/zepto-capstone/actions/runs/47549344674) passed analytics tests, structure verification, and Git history validation.
+- The Books to Scrape dataset is a small demonstration catalogue. Its randomly assigned prices and ratings do not support real retail or customer-segmentation claims.
+- The assistant is an educational document-retrieval demonstration, not an official Zepto service.
